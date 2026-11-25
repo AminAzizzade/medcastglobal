@@ -1,0 +1,38 @@
+/* Ana sayfanın açılış alanı. */
+.alt-hero { position:relative; min-height:535px; overflow:hidden; background:#f1f5f8; }
+.alt-hero-image { position:absolute; inset:0 0 0 34%; background:var(--alt-navy) url('../../assets/banner-v4.jpeg') center/cover no-repeat; }
+.alt-scan-mask { position:absolute; inset:0 0 0 55%; overflow:hidden; pointer-events:none; }
+.alt-scan-line { position:absolute; top:0; left:0; right:0; height:12px; opacity:0; pointer-events:none; background:linear-gradient(to bottom, transparent, rgba(137,126,222,.1) 35%, rgba(160,205,255,.18) 45%, rgba(199,240,255,.8) calc(50% - .5px), rgba(199,240,255,.8) calc(50% + .5px), rgba(160,205,255,.18) 55%, rgba(137,126,222,.1) 65%, transparent); mask-image:linear-gradient(to right,transparent,black 8%,black 92%,transparent); }
+.intro-animating .alt-scan-line { animation:alt-scan 4s both; }
+@keyframes alt-scan {
+  0% { top:-12px; opacity:0; animation-timing-function:cubic-bezier(.25,.1,.2,1); }
+  5% { opacity:1; }
+  50% { top:calc(100% - 12px); opacity:.9; animation-timing-function:cubic-bezier(.42,0,.58,1); }
+  75% { opacity:.45; }
+  100% { top:-12px; opacity:0; }
+}
+.alt-hero-overlay { position:absolute; inset:0; background:linear-gradient(90deg,#f5f8fa 0%,#f5f8fa 31%,rgba(245,248,250,.95) 39%,rgba(245,248,250,.25) 59%,transparent 70%); }
+.alt-hero-overlay::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse 18% 60% at 46% 46%,rgba(169,145,218,.06),transparent 100%); mask-image:linear-gradient(to right,transparent 31%,black 39%,black 45%,transparent 53%); }
+.alt-hero-inner { min-height:535px; position:relative; display:flex; align-items:center; }
+.alt-hero-copy { max-width:630px; padding:50px 0 38px; }
+.alt-hero .hero-title { margin:0 0 18px; font-family:Georgia,"Times New Roman",serif; font-weight:700; font-size:50px; line-height:1.15; letter-spacing:-1px; }
+.alt-hero h1 span { color:var(--alt-blue); }
+.hero-title-emphasis { display:inline-block; }
+.intro-animating .hero-title-emphasis { animation:alt-title-in 450ms ease-out both; }
+@keyframes alt-title-in { from { opacity:0; color:var(--alt-navy); transform:translateY(6px); } to { opacity:1; color:var(--alt-blue); transform:translateY(0); } }
+.alt-hero-copy > p { max-width:425px; margin:0 0 27px; color:var(--alt-text); font:15px/1.7 var(--sans); }
+.alt-hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.alt-button-light { background:transparent; color:var(--alt-navy); border-color:#b8c5d1; }
+.alt-button-light:hover { color:#fff; }
+.alt-hero-actions .alt-button { transition:background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease; }
+.alt-hero-actions .alt-button-primary { box-shadow:inset 0 1px 0 rgba(190,225,255,.28); }
+.alt-button-primary > span { display:inline-block; transition:transform 180ms ease; }
+.alt-hero-actions .alt-button-primary:hover { box-shadow:inset 0 1px 0 rgba(190,225,255,.55),0 5px 10px rgba(16,43,74,.2); }
+.alt-button-primary:hover > span { transform:translate(3px,-3px); }
+.alt-hero-actions .alt-button-light:hover { border-color:var(--alt-blue); }
+.alt-hero-actions .alt-button:focus-visible, .alt-nav a:focus-visible { outline:3px solid #3974a8; outline-offset:4px; }
+.alt-highlights { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:57px; }
+.alt-highlight { display:flex; align-items:center; gap:9px; min-width:0; }
+.alt-highlight svg { width:28px; height:28px; flex:none; color:var(--alt-blue); }
+.alt-highlight strong,.alt-highlight span { display:block; font:700 11px/1.3 var(--sans); }
+.alt-highlight span { font-weight:400; color:var(--alt-text); }

@@ -1,0 +1,13 @@
+/* Ortak üst menü. */
+.alt-header { background:var(--alt-surface); border-bottom:1px solid var(--alt-border); position:relative; z-index:2; }
+.alt-header-inner { min-height:86px; display:flex; align-items:center; justify-content:space-between; gap:40px; }
+.alt-brand { display:flex; align-items:center; gap:10px; color:var(--alt-navy); font:700 16px/.95 var(--sans); letter-spacing:.6px; }
+.alt-brand-mark { font:52px/.8 Georgia,serif; }
+.alt-brand small { display:block; font:600 6px var(--sans); letter-spacing:.5px; margin-top:5px; white-space:nowrap; }
+.alt-nav { display:flex; align-items:center; gap:clamp(16px,2.4vw,36px); font:600 12px var(--sans); }
+.alt-nav a:not(.alt-nav-cta):hover { color:var(--alt-blue); }
+.alt-nav a:not(.alt-nav-cta) { position:relative; }
+.alt-nav a:not(.alt-nav-cta)::after { content:''; position:absolute; left:0; bottom:-7px; width:min(100%, 42px); height:2px; background:var(--alt-blue); transform:scaleX(0); transform-origin:left; transition:transform 180ms ease; }
+.alt-nav a:not(.alt-nav-cta):is(:hover,:focus-visible,[aria-current="location"])::after { transform:scaleX(1); }
+.alt-menu-toggle { display:none; }
+.alt-nav a:focus-visible { outline:3px solid #3974a8; outline-offset:4px; }

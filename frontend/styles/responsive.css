@@ -1,0 +1,81 @@
+/* Ortak kırılımlar ve hareket tercihleri. */
+@media(max-width:1000px) {
+  .alt-header-inner { min-height:72px; }
+  .alt-menu-toggle { display:block; background:none; border:0; color:var(--alt-navy); font-size:24px; }
+  .alt-nav { display:none; position:absolute; top:100%; left:0; right:0; padding:20px 32px; background:var(--alt-surface); box-shadow:0 10px 20px #0002; flex-wrap:wrap; }
+  .alt-menu-toggle[aria-expanded="true"] + .alt-nav { display:flex; }
+  .alt-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #alt-course-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .alt-faculty-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .alt-footer-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .alt-footer-brand { grid-column:span 3; }
+  .alt-hero-overlay { background:linear-gradient(90deg,#f5f8fa 0%,#f5f8fa 35%,rgba(245,248,250,.92) 50%,rgba(245,248,250,.05) 82%); }
+}
+@media(max-width:600px) {
+  .alt-container { width:calc(100% - 36px); }
+  .alt-hero,.alt-hero-inner { min-height:660px; }
+  .alt-hero-inner { align-items:flex-start; }
+  .alt-hero-image { inset:260px 0 0; background-position:60% center; }
+  .alt-scan-mask { left:62%; }
+  .alt-hero-overlay { background:linear-gradient(180deg,#f5f8fa 0%,#f5f8fa 37%,rgba(245,248,250,.55) 57%,rgba(245,248,250,.9) 80%,#f5f8fa 100%); }
+  .alt-hero-overlay::after { background:radial-gradient(ellipse 32% 28% at 40% 42%,rgba(169,145,218,.03),transparent 100%); mask-image:linear-gradient(to right,transparent 20%,black 32%,black 43%,transparent 55%); }
+  .alt-hero-copy { padding-top:36px; width:100%; }
+  .alt-hero .hero-title { font-size:33px; }
+  .alt-hero-copy > p { font-size:13px; }
+  .alt-button { font-size:11px; padding:12px; }
+  .alt-highlights { position:absolute; left:0; right:0; bottom:28px; grid-template-columns:repeat(2,1fr); margin:0; gap:14px; }
+  .alt-section { padding-top:36px; }
+  .alt-section-heading h2 { font-size:24px; }
+  .alt-section-heading > a { font-size:10px; }
+  .alt-card-grid { gap:10px; }
+  .alt-card-image { height:110px; }
+  .alt-card-body { padding:12px; }
+  #alt-article-list .alt-card-body { padding:14px 0 20px; }
+  .alt-webinars { padding:36px 0 0; }
+  #alt-course-list { grid-template-columns:1fr; }
+  .alt-course .alt-card-image { height:auto; aspect-ratio:16/9; }
+  .alt-course .alt-card-body { padding:18px; }
+  .alt-course .alt-card-body h3 { min-height:0; font-size:15px; }
+  .alt-card-body h3 { font-size:13px; }
+  .alt-card-body p { font-size:11px; }
+  .alt-faculty { padding-bottom:40px; }
+  .alt-newsletter { padding:30px 0; }
+  .alt-newsletter-inner { flex-direction:column; align-items:stretch; gap:22px; }
+  .alt-newsletter-intro { gap:14px; }
+  .alt-newsletter-icon { width:50px; height:50px; }
+  .alt-newsletter-fields button { min-width:98px; padding:0 12px; }
+  .alt-footer { padding:36px 0 20px; }
+  .alt-footer-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:28px 20px; }
+  .alt-footer-brand { grid-column:span 2; }
+  .alt-footer-bottom { flex-wrap:wrap; margin-top:36px; }
+  .alt-footer-bottom span { flex:1 1 100%; order:3; }
+}
+@media(max-width:360px) { .alt-scan-mask { display:none; } }
+@media(prefers-reduced-motion:reduce) {
+  .intro-animating .hero-title-emphasis, .intro-animating .alt-scan-line { animation:none; }
+  .alt-scan-mask { display:none; }
+  .alt-button-primary > span, .alt-nav a:not(.alt-nav-cta)::after { transition:none; }
+  .alt-button-primary:hover > span { transform:none; }
+  .alt-article-image img, .alt-course-image img { transition:none; }
+  #alt-article-list .alt-editorial:hover .alt-article-image img,
+  #alt-course-list .alt-course:hover .alt-course-image img { transform:none; }
+  #alt-article-list .alt-editorial, .alt-course, .alt-action-arrow, #alt-webinars .alt-section-heading > a span { transition:none; }
+  .alt-course .alt-action-arrow, #alt-webinars .alt-section-heading > a:is(:hover,:focus-visible) span { transform:none; }
+}
+
+/* Ana sayfa kategorileri ve ortak eğitim kartları. */
+#alt-article-list .alt-card-body h3 { font-size:17px; transition:color 180ms ease; }
+#alt-article-list .alt-editorial:is(:hover,:focus-visible) h3 { color:var(--alt-blue); }
+.alt-course { display:flex; }
+.alt-course .alt-card-body { display:flex; }
+.alt-course .alt-article-category { margin:0 0 10px; }
+.alt-course .alt-card-body h3 { margin:0 0 10px; }
+.alt-course .alt-card-body p { margin:0; }
+.alt-course .alt-card-body .alt-course-summary { margin-bottom:10px; }
+.alt-course .alt-card-body .alt-course-info { margin-bottom:14px; }
+.alt-course-status { width:100%; min-height:32px; margin: auto 0 0; padding:7px 10px; align-self:stretch; }
+.course-catalog { padding-top:56px; padding-bottom:80px; }
+.course-catalog h1 { margin:0 0 30px; color:var(--alt-navy); font:clamp(34px,4vw,48px)/1.15 var(--serif); }
+@media(max-width:900px) { #course-catalog-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { #course-catalog-list { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { #alt-article-list .alt-card-body h3 { transition:none; } }

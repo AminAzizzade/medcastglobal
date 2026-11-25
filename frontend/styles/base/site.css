@@ -1,0 +1,11 @@
+/* Tüm sayfalarda kullanılan ana yerleşim ve ortak öğeler. */
+:root { --inner-page-max-width:1150px; }
+.alternative-site { display:none; }
+[data-theme="v3"] body > .site-header,
+[data-theme="v3"] body > #anasayfa,
+[data-theme="v3"] body > #iletisim { display:none; }
+[data-theme="v3"] .alternative-site { display:block; background:var(--alt-background); color:var(--alt-navy); }
+.alt-container { width:min(100% - 64px, 1360px); margin-inline:auto; }
+.alt-nav-cta,.alt-button { display:inline-flex; align-items:center; justify-content:center; gap:20px; background:var(--alt-navy); color:#fff; padding:14px 20px; border:1px solid var(--alt-navy); border-radius:4px; font:700 12px var(--sans); }
+.alt-nav-cta:hover,.alt-button:hover { background:var(--alt-blue); border-color:var(--alt-blue); }
+.alt-kicker { display:block; color:var(--alt-blue); font:700 10px var(--sans); letter-spacing:1.6px; margin-bottom:14px; }

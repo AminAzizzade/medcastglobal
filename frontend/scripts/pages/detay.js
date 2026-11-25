@@ -4,7 +4,7 @@ const detailId = detailParams.get('id');
 const detailItems = detailType === 'egitim' ? siteData.courses : detailType === 'icerik' ? siteData.articles : detailType === 'yayin' ? readingData.items : [];
 const detailItem = detailType === 'yayin' && detailId === 'featured' ? readingData.featured : /^(0|[1-9]\d*)$/.test(detailId ?? '') ? detailItems[Number(detailId)] : null;
 const detailBack = document.querySelector('#detail-back');
-detailBack.href = detailType === 'egitim' ? 'index.html#alt-webinars' : detailType === 'yayin' ? 'icerikler.html' : 'index.html#alt-articles';
+detailBack.href = detailType === 'egitim' ? 'egitimler.html' : detailType === 'yayin' ? 'icerikler.html' : 'index.html#alt-articles';
 detailBack.textContent = detailType === 'egitim' ? '← Eğitimlere dön' : '← İçeriklere dön';
 if (detailItem) {
   document.title = `${detailItem.title} | Medcast Global`;

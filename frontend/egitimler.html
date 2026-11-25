@@ -1,14 +1,31 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="tr" data-theme="v3">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Online Eğitimlerimiz | Medcast Global</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="alternative.css">
+  <link rel="stylesheet" href="styles/base/theme.css">
+  <link rel="stylesheet" href="styles/base/reset.css">
+  <link rel="stylesheet" href="styles/base/legacy-home.css">
+  <link rel="stylesheet" href="styles/base/site.css">
+  <link rel="stylesheet" href="styles/components/header.css">
+  <link rel="stylesheet" href="styles/components/cards.css">
+  <link rel="stylesheet" href="styles/components/footer.css">
+  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/components/course-cards.css">
+  <link rel="stylesheet" href="styles/pages/egitimler.css">
 </head>
 <body data-page="courses"><div class="alternative-site" id="about-top"><div data-shared-header></div>
-  <main class="alt-container course-catalog"><span class="alt-kicker">BİRLİKTE ÖĞRENELİM</span><h1>Online Eğitimlerimiz</h1><div class="alt-card-grid" id="course-catalog-list"></div></main>
+  <main class="course-page"><section class="course-intro"><div class="alt-container course-intro-inner"><div><span class="alt-kicker">BİRLİKTE ÖĞRENELİM</span><h1>Bilginizi<br><span>derinleştirin.</span></h1><p>Radyoloji eğitimlerimizi keşfedin; ilginizi çeken konuların kapsamını inceleyin.</p><a class="alt-button" href="#egitim-katalog">Eğitimleri keşfet</a></div><div class="course-intro-visual" role="img" aria-label="Beyin MR görüntüsü"></div></div></section><section class="alt-container course-catalog" id="egitim-katalog"><div class="course-catalog-heading"><div><span class="alt-kicker">EĞİTİM KATALOĞU</span><h2>Online Eğitimlerimiz</h2><p>İlgi alanınıza uygun eğitimi bulun.</p></div><div class="course-search"><label for="course-search">Eğitimlerde ara</label><input id="course-search" type="search" placeholder="Eğitim veya konu ara" autocomplete="off"></div></div><p id="course-count" class="course-count" aria-live="polite"></p><div class="alt-card-grid" id="course-catalog-list"></div><p id="course-empty" class="course-empty" hidden>Aramanızla eşleşen eğitim bulunamadı.</p></section></main>
   <div data-shared-footer></div></div>
-  <script src="shared-shell.js"></script><script src="data.js"></script><script src="course-cards.js"></script><script>renderCourseCards(document.querySelector('#course-catalog-list'), siteData.courses);</script>
+  <script src="scripts/components/header.js"></script>
+  <script src="scripts/components/footer.js"></script>
+  <script src="scripts/components/shell.js"></script>
+  <script src="scripts/data/courses.js"></script>
+  <script src="scripts/data/articles.js"></script>
+  <script src="scripts/data/home.js"></script>
+  <script src="scripts/data/site-data.js"></script>
+  <script src="scripts/components/course-cards.js"></script>
+  <script src="scripts/pages/egitimler.js"></script>
 </body></html>

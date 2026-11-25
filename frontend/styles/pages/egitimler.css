@@ -1,0 +1,22 @@
+﻿.course-page { background:#fff; }
+.course-intro { background:#edf3f7; overflow:hidden; }
+.course-intro-inner { width:min(100% - 64px,var(--inner-page-max-width)); display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:48px; min-height:340px; }
+.course-intro-inner > div:first-child { padding:48px 0; }
+.course-intro h1 { margin:0 0 18px; color:var(--alt-navy); font:clamp(38px,4vw,54px)/1.1 var(--serif); }
+.course-intro h1 span { color:var(--alt-blue); }
+.course-intro p { max-width:42ch; margin:0 0 24px; color:var(--alt-text); font:15px/1.7 var(--sans); }
+.course-intro-visual { align-self:stretch; min-height:300px; background:linear-gradient(90deg,#edf3f7,transparent 25%),url('../../assets/Temel Nöroradyoloji İlkeleri–1.jpeg') center/cover no-repeat; }
+.course-catalog { width:min(100% - 64px,var(--inner-page-max-width)); padding:60px 0 80px; }
+.course-catalog-heading { display:flex; justify-content:space-between; align-items:end; gap:32px; }
+.course-catalog-heading h2 { margin:0; color:var(--alt-navy); font:clamp(30px,3vw,40px)/1.15 var(--serif); }
+.course-catalog-heading p { margin:10px 0 0; color:var(--alt-text); font:14px/1.5 var(--sans); }
+.course-search { width:min(100%,300px); }
+.course-search label { display:block; margin-bottom:8px; color:var(--alt-navy); font:700 12px var(--sans); }
+.course-search input { width:100%; min-height:44px; padding:10px 14px; border:1px solid #cbd9e4; border-radius:4px; background:#fff; color:var(--alt-navy); }
+.course-search input:focus-visible,.course-intro a:focus-visible { outline:3px solid var(--alt-blue); outline-offset:3px; }
+.course-count { margin:28px 0 14px; color:var(--alt-text); font:12px var(--sans); }
+.course-empty { color:var(--alt-text); }
+#course-catalog-list { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+@media(max-width:900px) { #course-catalog-list { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) { #course-catalog-list { grid-template-columns:1fr; } .catalog-card h3 { min-height:0; } }
+@media(max-width:700px) { .course-intro-inner { width:calc(100% - 36px); grid-template-columns:1fr; gap:0; } .course-intro-inner > div:first-child { padding:36px 0 24px; } .course-intro-visual { min-height:180px; background-image:linear-gradient(180deg,#edf3f7,transparent 25%),url('../../assets/Temel Nöroradyoloji İlkeleri–1.jpeg'); } .course-catalog { width:calc(100% - 36px); padding:42px 0 56px; } .course-catalog-heading { flex-direction:column; align-items:stretch; gap:24px; } .course-search { width:100%; } }
