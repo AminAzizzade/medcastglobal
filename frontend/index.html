@@ -9,14 +9,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base/theme.css">
-  <link rel="stylesheet" href="styles/base/reset.css">
-  <link rel="stylesheet" href="styles/base/legacy-home.css">
-  <link rel="stylesheet" href="styles/base/site.css">
-  <link rel="stylesheet" href="styles/components/header.css">
+  <link rel="stylesheet" href="styles/base/reset.caf0327.css">
+  <link rel="stylesheet" href="styles/base/legacy-home.caf0327.css">
+  <link rel="stylesheet" href="styles/base/site.caf0327.css">
+  <link rel="stylesheet" href="styles/components/header.caf0327.css">
   <link rel="stylesheet" href="styles/pages/home.css">
-  <link rel="stylesheet" href="styles/components/cards.css">
-  <link rel="stylesheet" href="styles/components/footer.css">
-  <link rel="stylesheet" href="styles/responsive.css">
+  <link rel="stylesheet" href="styles/components/cards.caf0327.css">
+  <link rel="stylesheet" href="styles/components/footer.caf0327.css">
+  <link rel="stylesheet" href="styles/responsive.caf0327.css">
   <link rel="stylesheet" href="styles/components/course-cards.css">
 </head>
 <body>
@@ -56,23 +56,64 @@
     <div id="alt-home" data-shared-header></div>
     <main>
       <section class="alt-hero"><div class="alt-hero-image" role="img" aria-label="Radyoloji görüntülerini inceleyen hekim"><div class="alt-scan-mask" aria-hidden="true"><span class="alt-scan-line"></span></div></div><div class="alt-hero-overlay"></div><div class="alt-container alt-hero-inner"><div class="alt-hero-copy"><span class="alt-kicker">GÖRÜNTÜDEN ÖTE.</span><h1 class="hero-title"><span class="hero-title-emphasis">Görüntüyü anlayın.</span><br>Bilginizi derinleştirin.</h1><p>Hekimlere yönelik çevrim içi radyoloji eğitimleri, bilimsel içerikler ve vaka temelli öğrenme.</p><div class="alt-hero-actions"><a class="alt-button alt-button-primary" href="#alt-webinars">Eğitimleri incele</a><a class="alt-button alt-button-light" href="icerikler.html">İçerikleri keşfet</a></div><div class="alt-highlights" id="alt-highlights"></div></div></div></section>
+      <section class="alt-section alt-container home-learning" aria-labelledby="home-learning-title">
+        <h2 id="home-learning-title">Medcast’te nasıl öğrenirsiniz?</h2>
+        <div class="home-learning-grid">
+          <article class="home-learning-card home-learning-case">
+            <img src="assets/Pen annotating axial brain MRI scans-2.png" alt="" width="1328" height="1184" loading="lazy" decoding="async">
+            <div class="home-learning-copy">
+              <span class="home-learning-label">VAKA İNCELEMELERİ</span>
+              <h3>İlk bakışta ne görüyorsunuz?</h3>
+              <p>Kesiti inceleyin, eğitmenin yorumuyla karşılaştırın.</p>
+              <a class="home-learning-action" href="icerikler.html?kategori=vaka#yayinlar">Vakayı incele <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="home-learning-card home-learning-live">
+            <img src="assets/Clinical MRI lesson on laptop-3.png" alt="" width="1746" height="901" loading="lazy" decoding="async">
+            <div class="home-learning-copy">
+              <span class="home-learning-label">ÇEVRİM İÇİ DERS</span>
+              <h3>Bir derse konuk olun.</h3>
+              <a class="home-learning-action" href="detay.html?tur=egitim&amp;id=0#ornek-video"><span aria-hidden="true">▷</span> Örnek dersi izle</a>
+            </div>
+          </article>
+          <article class="home-learning-card home-learning-recording">
+            <img src="assets/Midnight sagittal MRI playback tile-1.png" alt="" width="1852" height="849" loading="lazy" decoding="async">
+            <div class="home-learning-copy">
+              <span class="home-learning-label">DERS KAYITLARI</span>
+              <h3><a href="egitimler.html#egitim-katalog" aria-label="Ders kayıtlarını eğitim kataloğunda incele">O anı yeniden izleyin.</a></h3>
+              <p>İstediğiniz bölüme geri dönün.</p>
+            </div>
+          </article>
+        </div>
+      </section>
       <section class="alt-section alt-container" id="alt-articles"><div class="alt-section-heading"><div><span class="alt-kicker">GÜNCEL BİLGİ, KLİNİK BAKIŞ</span><h2>Radyoloji Dünyasından</h2></div><a href="icerikler.html">Tüm içerikleri gör <span>→</span></a></div><div class="alt-card-grid" id="alt-article-list"></div></section>
       <section class="alt-section alt-webinars" id="alt-webinars"><div class="alt-container"><div class="alt-section-heading"><div><span class="alt-kicker">BİRLİKTE ÖĞRENELİM</span><h2>Online Eğitimlerimiz</h2></div><a href="egitimler.html">Tüm eğitimleri gör <span>→</span></a></div><div class="alt-card-grid" id="alt-course-list"></div></div></section>
-      <section class="alt-section alt-container alt-faculty" id="alt-faculty"><div class="alt-section-heading"><div><span class="alt-kicker">DENEYİMİNİ PAYLAŞAN UZMANLAR</span><h2>Eğitmenlerimiz</h2></div><a href="#alt-contact">İletişime geç <span>→</span></a></div><div class="alt-faculty-grid" id="alt-faculty-list"></div></section>
+      <section class="alt-section alt-container alt-faculty" id="alt-faculty" aria-labelledby="faculty-heading">
+        <header class="alt-section-heading">
+          <div>
+            <h2 id="faculty-heading">Eğitmenlerimiz</h2>
+            <p>Eğitmenlerimizin çalışma alanlarını keşfedin.</p>
+          </div>
+          <a href="egitmenler.html">Eğitmenleri gör</a>
+        </header>
+        <div class="alt-faculty-grid" id="alt-faculty-list"></div>
+        <small class="faculty-photo-note">Görseller temsilidir.</small>
+      </section>
     </main>
     <div data-shared-footer></div>
   </div>
   <dialog class="search-dialog"><form method="dialog"><button class="close-search" aria-label="Kapat">×</button><label for="site-search">Ne aramıştınız?</label><div class="search-input-wrap"><input id="site-search" type="search" placeholder="Eğitim veya konu ara..." autocomplete="off"><button type="submit" aria-label="Ara">→</button></div><p class="search-hint">Eğitim başlıklarında arama yapın.</p><div class="search-results"></div></form></dialog>
-  <script src="scripts/components/header.js"></script>
+  <script src="scripts/components/header.caf0327.js"></script>
   <script src="scripts/components/footer.js"></script>
-  <script src="scripts/components/shell.js"></script>
+  <script src="scripts/components/shell.caf0327.js"></script>
   <script src="scripts/data/courses.js"></script>
   <script src="scripts/data/articles.js"></script>
-  <script src="scripts/data/home.js"></script>
+  <script src="scripts/data/home.caf0327.js"></script>
   <script src="scripts/data/site-data.js"></script>
-  <script src="scripts/components/icons.js"></script>
+  <script src="scripts/components/icons.caf0327.js"></script>
   <script src="scripts/pages/legacy-home.js"></script>
   <script src="scripts/components/course-cards.js"></script>
+  <script src="scripts/data/faculty.js"></script>
   <script src="scripts/pages/home.js"></script>
 </body>
 </html>

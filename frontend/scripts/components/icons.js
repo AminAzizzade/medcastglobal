@@ -1,5 +1,9 @@
 /* Eski ve mevcut ana sayfada kullanılan çizgi simgeler. */
 const paths = {
+  screenPlay: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="m10 7 5 3-5 3zM12 17v4m-4 0h8"/>',
+  videoFolder: '<path d="M3 6h6l2 2h10v12H3zM10 11l5 3-5 3z"/>',
+  video: '<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-4v12l-6-4z"/>',
+  person: '<circle cx="12" cy="7" r="4"/><path d="M3 21v-2a9 6 0 0 1 18 0v2z"/>',
   cap: '<path d="m2 9 10-5 10 5-10 5-10-5Zm4 3v5c4 3 8 3 12 0v-5M22 9v7"/>',
   layers: '<path d="m12 3 10 5-10 5L2 8l10-5Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
   laptop: '<path d="M5 4h14v12H5zM2 20h20l-2-4H4l-2 4Z"/>',

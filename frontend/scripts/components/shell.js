@@ -2,12 +2,14 @@
 const isAboutPage = document.body.dataset.page === 'about';
 const isContentsPage = document.body.dataset.page === 'contents';
 const isCoursesPage = document.body.dataset.page === 'courses';
-const isSubPage = isAboutPage || isContentsPage || isCoursesPage || document.body.dataset.page === 'detail';
+const isFacultyPage = document.body.dataset.page === 'faculty';
+const isSubPage = isAboutPage || isContentsPage || isCoursesPage || isFacultyPage || document.body.dataset.page === 'detail';
 function sharedLinks(markup) {
   if (!isSubPage) return markup;
   return markup.replace(/href="#(alt-[^"]+)"/g, 'href="index.html#$1"').replace('href="index.html#alt-home" class="alt-back-to-top"', 'href="#about-top" class="alt-back-to-top"');
 }
 document.querySelector('[data-shared-header]').innerHTML = sharedLinks(sharedHeader).replace(/href="(?:index\.html)?#alt-articles"(?=>İçerikler)/, 'href="icerikler.html"').replace(/href="(?:index\.html)?#alt-webinars"(?=>Eğitimler<)/, 'href="egitimler.html"');
+const isCourseDetail = document.body.dataset.page === 'detail' && new URLSearchParams(location.search).get('tur') === 'egitim';
 document.querySelector('[data-shared-footer]').innerHTML = sharedLinks(sharedFooter);
 const sharedMenu = document.querySelector('.alt-menu-toggle');
 sharedMenu.addEventListener('click', () => {
@@ -17,7 +19,7 @@ sharedMenu.addEventListener('click', () => {
 });
 const sharedNavLinks = [...document.querySelectorAll('.alt-nav a:not(.alt-nav-cta)')];
 function updateSharedNavigation() {
-  const activeHref = isSubPage ? (isAboutPage ? 'about.html' : isContentsPage ? 'icerikler.html' : isCoursesPage ? 'egitimler.html' : '') : (location.hash || '#alt-home');
+  const activeHref = isSubPage ? (isAboutPage ? 'about.html' : isContentsPage ? 'icerikler.html' : isFacultyPage ? 'egitmenler.html' : isCoursesPage || isCourseDetail ? 'egitimler.html' : '') : (location.hash || '#alt-home');
   const active = sharedNavLinks.find(link => link.getAttribute('href') === activeHref) || (isSubPage ? null : sharedNavLinks[0]);
   sharedNavLinks.forEach(link => { if (link === active) link.setAttribute('aria-current', 'location'); else link.removeAttribute('aria-current'); });
 }

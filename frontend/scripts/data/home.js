@@ -1,9 +1,9 @@
 /* Ana sayfanın avantaj, etkinlik ve eğitmen verileri. */
 const siteHomeData = {
   "highlights": [
-    { "icon": "calendar", "title": "Çevrim içi", "text": "eğitim" },
-    { "icon": "book", "title": "Eğitim kayıtlarına", "text": "erişim" },
-    { "icon": "layers", "title": "Vaka temelli", "text": "anlatım" }
+    { "icon": "screenPlay", "title": "Çevrim içi eğitim" },
+    { "icon": "videoFolder", "title": "Ders kayıtları" },
+    { "icon": "layers", "title": "Vaka temelli öğrenme" }
   ],
   "benefits": [
     {
@@ -46,13 +46,13 @@ const siteHomeData = {
   ],
   "teachers": [
     {
-      "initials": "KK",
-      "name": "Prof. Dr. Kamil Karaali",
+      "initials": "MÖ",
+      "name": "Doç. Dr. Mert Örnek",
       "description": "Uzmanlık Alanı\nRadyoloji ve Radyodiagnostik"
     },
     {
-      "initials": "GÇ",
-      "name": "Uzm. Dr. Günay Çiftçi",
+      "initials": "EÖ",
+      "name": "Uzm. Dr. Ece Örnek",
       "description": "Kurucu & CEO\nMedcast Global"
     }
   ]

@@ -1,0 +1,44 @@
+﻿.faculty-page {
+  --faculty-display:'DM Serif Display', Georgia, serif;
+  padding-block:clamp(24px, 3.4vw, 50px) clamp(40px, 5vw, 72px);
+  color:var(--alt-navy);
+}
+.faculty-page-heading {
+  padding-bottom:clamp(18px, 2.4vw, 30px);
+  border-bottom:1px solid #285f9e;
+  text-align:center;
+}
+.faculty-page h1 { margin:0 0 8px; font:400 var(--type-page-title)/1.08 var(--faculty-display); }
+.faculty-page-heading p { margin:0; color:var(--alt-text); font:400 var(--type-lead)/1.5 var(--sans); }
+.faculty-profile {
+  display:grid;
+  grid-template-columns:minmax(0, .66fr) minmax(0, 1fr);
+  align-items:start;
+  gap:clamp(18px, 3vw, 42px);
+  padding-block:clamp(20px, 3vw, 34px);
+  border-bottom:1px solid #c5d6e5;
+}
+.faculty-profile-visual { margin:0; min-width:0; }
+.faculty-profile-image {
+  aspect-ratio:1.57;
+  background:#253444 url('../../assets/egitmen-alanlari.png') 50% 38% / 300% auto no-repeat;
+}
+.faculty-profile figcaption { margin-top:6px; color:var(--alt-text); font:400 var(--type-small)/1.4 var(--sans); }
+.faculty-profile-role { margin:0 0 8px; color:#195e94; font:600 var(--type-control)/1.35 var(--sans); letter-spacing:.09em; }
+.faculty-profile h2 { margin:0 0 14px; font:400 var(--type-section-title)/1.12 var(--faculty-display); }
+.faculty-profile dl {
+  display:grid;
+  grid-template-columns:max-content minmax(0, 1fr);
+  gap:8px 14px;
+  margin:0;
+  font:400 var(--type-body)/1.5 var(--sans);
+}
+.faculty-profile dt { color:var(--alt-text); }
+.faculty-profile dd { margin:0; padding-inline-start:14px; border-inline-start:1px solid #c5d6e5; }
+.faculty-profile-bio { max-width:65ch; margin:16px 0 0; color:var(--alt-text); font:400 var(--type-body)/1.55 var(--sans); }
+.faculty-profile a { display:inline-block; margin-top:18px; color:#195e94; font:600 var(--type-body)/1.4 var(--sans); text-decoration:underline; text-underline-offset:4px; }
+.faculty-profile a:focus-visible { outline:2px solid #195e94; outline-offset:3px; }
+@media(max-width:700px) {
+  .faculty-profile { grid-template-columns:minmax(0,1fr); }
+  .faculty-profile-visual { width:min(100%, 480px); }
+}

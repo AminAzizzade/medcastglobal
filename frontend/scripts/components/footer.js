@@ -31,7 +31,7 @@ const sharedFooter = `
           <h2>Hızlı Bağlantılar</h2>
           <a href="index.html">Ana Sayfa</a>
           <a href="about.html">Hakkımızda</a>
-          <a href="#alt-faculty">Eğitmenler</a>
+          <a href="egitmenler.html">Eğitmenler</a>
           <a href="#alt-contact">İletişim</a>
         </nav>
         <nav class="alt-footer-column" aria-label="İçerikler">
@@ -45,7 +45,7 @@ const sharedFooter = `
           <h2>Eğitimler</h2>
           <a href="#alt-webinars">Online Eğitimler</a>
           <a href="#alt-webinars">Canlı Webinarlar</a>
-          <a href="#alt-faculty">Eğitmenlerimiz</a>
+          <a href="egitmenler.html">Eğitmenlerimiz</a>
         </nav>
         <div class="alt-footer-column"><h2>İletişim</h2><p>İletişim bilgilerimiz yakında paylaşılacaktır.</p></div>
       </div>

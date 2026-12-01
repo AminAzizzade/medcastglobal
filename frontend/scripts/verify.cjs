@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 const root = path.resolve(__dirname, '..');
-const pages = ['index.html', 'about.html', 'icerikler.html', 'egitimler.html', 'detay.html'];
+const pages = ['index.html', 'about.html', 'icerikler.html', 'egitimler.html', 'detay.html', 'ogrenme-yolu.html', 'egitmenler.html'];
 const read = file => fs.readFileSync(file, 'utf8');
 const pageScripts = new Map();
 const styles = new Set();
@@ -29,7 +29,8 @@ for (const page of pages) {
     if (target && /\.css$/i.test(target)) styles.add(target);
   }
   assert(html.includes('data-shared-header') && html.includes('data-shared-footer'), `${page}: ortak sayfa alanları eksik`);
-  const before = (a, b) => scripts.indexOf(a) >= 0 && scripts.indexOf(a) < scripts.indexOf(b);
+  const scriptNames = scripts.map(script => script.replace(/\.caf0327(?=\.js$)/, ''));
+  const before = (a, b) => scriptNames.indexOf(a) >= 0 && scriptNames.indexOf(a) < scriptNames.indexOf(b);
   assert(before('scripts/components/header.js', 'scripts/components/shell.js'), `${page}: üst menü yükleme sırası hatalı`);
   assert(before('scripts/components/footer.js', 'scripts/components/shell.js'), `${page}: footer yükleme sırası hatalı`);
   if (scripts.includes('scripts/data/site-data.js')) {
@@ -78,14 +79,14 @@ function smokePage(page, search = '') {
   const get = selector => { if (!nodes.has(selector)) nodes.set(selector, new Element()); return nodes.get(selector); };
   const document = {
     body: new Element(), documentElement: new Element(), hidden: false, title: '',
-    querySelector: get, querySelectorAll: selector => selector === '.reading-feature-image img' ? [get('slide-image-1'), get('slide-image-2')] : [], createElement: () => new Element(),
+    querySelector: get, getElementById: id => get('#' + id), querySelectorAll: selector => selector === '.reading-feature-image img' ? [get('slide-image-1'), get('slide-image-2')] : [], createElement: () => new Element(),
     createTextNode: text => ({ textContent: text }), addEventListener() {}
   };
-  document.body.dataset.page = ({ 'about.html':'about', 'icerikler.html':'contents', 'egitimler.html':'courses', 'detay.html':'detail' })[page] || '';
+  document.body.dataset.page = ({ 'about.html':'about', 'icerikler.html':'contents', 'egitimler.html':'courses', 'detay.html':'detail', 'egitmenler.html':'faculty' })[page] || '';
   document.documentElement.dataset.theme = 'v3';
   const location = new URL(`http://localhost/${page}${search}`);
   const context = vm.createContext({ document, location, URL, URLSearchParams, Intl,
-    window: { addEventListener() {} }, history: { pushState() {} },
+    window: { addEventListener() {} }, history: { pushState() {} }, localStorage: { getItem() { return null; }, setItem() {} },
     matchMedia: () => ({ matches: false, addEventListener() {} }),
     setTimeout: () => 1, setInterval: () => 1, clearInterval() {}, requestAnimationFrame: fn => fn(),
     Image: class { constructor() { this.complete = false; } decode() { return { then: callback => callback() }; } }
@@ -95,12 +96,51 @@ function smokePage(page, search = '') {
   assert(get('[data-shared-footer]').innerHTML.includes('alt-footer'), `${page}: footer oluşturulamadı`);
   return { get, document };
 }
-assert.equal(smokePage('index.html').get('#alt-course-list').children.length, Math.min(4, data.siteData.courses.length));
+const homePage = smokePage('index.html');
+assert.equal(homePage.get('#alt-course-list').children.length, Math.min(4, data.siteData.courses.length));
+const homeFaculty = homePage.get('#alt-faculty-list').children;
+const directoryFaculty = smokePage('egitmenler.html').get('#faculty-directory').children;
+assert.equal(homeFaculty.length, 3);
+assert.deepEqual(
+  homeFaculty.map(card => [card.children[1].textContent, card.children[0].style.backgroundPositionX]),
+  directoryFaculty.map(profile => [profile.children[1].children[1].textContent, profile.children[0].children[0].style.backgroundPositionX])
+);
 assert.equal(smokePage('about.html').get('#principles-list').children.length, data.aboutContent.principles.items.length);
-assert.equal(smokePage('egitimler.html').get('#course-catalog-list').children.length, data.siteData.courses.length);
+const coursesPage = smokePage('egitimler.html');
+assert.equal(coursesPage.get('#course-catalog-list').children.length, data.siteData.courses.length);
+const courseQuery = coursesPage.get('#course-search');
+courseQuery.value = 'SVST'; courseQuery.listeners.input();
+assert.equal(coursesPage.get('#course-catalog-list').children.length, 1);
+coursesPage.get('#course-reset').listeners.click();
+assert.equal(coursesPage.get('#course-catalog-list').children.length, data.siteData.courses.length);
+const beginnerFilter = coursesPage.get('#level-options').children[0].children[0];
+beginnerFilter.checked = true;
+beginnerFilter.listeners.change();
+assert.equal(coursesPage.get('#course-catalog-list').children.length, 3);
+coursesPage.get('#course-reset').listeners.click();
+assert.equal(beginnerFilter.checked, false);
+assert.equal(coursesPage.get('#course-catalog-list').children.length, data.siteData.courses.length);
 const contents = smokePage('icerikler.html');
 assert.equal(contents.get('#reading-list').children.length, data.siteData.articles.length);
 const select = contents.get('#reading-category'); select.value = 'rehber'; select.listeners.change();
 assert.equal(contents.get('#reading-list').children.length, data.siteData.articles.filter(item => item.category === 'KLİNİK REHBER').length);
-assert.equal(smokePage('detay.html', '?tur=egitim&id=0').get('#detail-title').textContent, data.siteData.courses[0].title);
+function* descendants(element) {
+  for (const child of element.children || []) {
+    yield child;
+    yield* descendants(child);
+  }
+}
+for (const [index, course] of data.siteData.courses.entries()) {
+  const detailUrl = `detay.html?tur=egitim&id=${index}`;
+  const cards = [coursesPage.get('#course-catalog-list').children[index], homePage.get('#alt-course-list').children[index]];
+  for (const card of cards.filter(Boolean)) {
+    const links = [...descendants(card)].filter(node => node.href);
+    assert(links.some(link => link.href === detailUrl && link.textContent === course.title));
+    assert(links.some(link => link.href === detailUrl + '#ornek-video'));
+  }
+  const detail = smokePage('detay.html', '?tur=egitim&id=' + index);
+  const rendered = [...descendants(detail.get('main'))];
+  assert.equal(rendered.find(node => node.id === 'detail-title')?.textContent, course.title);
+  assert(rendered.some(node => node.id === 'ornek-video'));
+}
 console.log(`${pages.length} sayfanın kaynakları ve temel yükleme kontrolleri başarılı.`);
