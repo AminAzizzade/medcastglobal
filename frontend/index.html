@@ -1,5 +1,5 @@
 ﻿<!doctype html>
-<html lang="tr" data-theme="v3">
+<html lang="tr" data-theme="v3" data-vip-theme="editorial">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
   <title>Medcast Global | Akademik Radyoloji Eğitimleri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles/base/theme.css">
   <link rel="stylesheet" href="styles/base/reset.caf0327.css">
   <link rel="stylesheet" href="styles/base/legacy-home.caf0327.css">
@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="styles/components/footer.caf0327.css">
   <link rel="stylesheet" href="styles/responsive.caf0327.css">
   <link rel="stylesheet" href="styles/components/course-cards.css">
+  <link rel="stylesheet" href="styles/pages/home-vip.css">
 </head>
 <body>
   <header class="site-header">
@@ -114,6 +115,13 @@
   <script src="scripts/pages/legacy-home.js"></script>
   <script src="scripts/components/course-cards.js"></script>
   <script src="scripts/data/faculty.js"></script>
+  <div class="vip-switcher" role="group" aria-label="Tema Önizleme">
+    <span class="vip-switcher-label">Önizleme</span>
+    <button type="button" data-set-vip="original" aria-pressed="false">Orijinal</button>
+    <button type="button" data-set-vip="editorial" aria-pressed="true">Editorial Prestige</button>
+    <button type="button" data-set-vip="obsidian" aria-pressed="false">Obsidian Executive</button>
+  </div>
   <script src="scripts/pages/home.js"></script>
+  <script src="scripts/pages/home-vip.js"></script>
 </body>
 </html>

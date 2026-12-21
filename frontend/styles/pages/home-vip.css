@@ -1,0 +1,834 @@
+/* ==========================================================================
+   MEDCAST GLOBAL — VIP HOMEPAGE DESIGN SYSTEM (2. Geliştirme — Temiz & Dengeli)
+   İki üst düzey tema:
+   1. Editorial Prestige  ([data-vip-theme="editorial"])
+   2. Obsidian Executive  ([data-vip-theme="obsidian"])
+   ========================================================================== */
+
+:root[data-vip-theme] {
+  --vip-serif: 'Cormorant Garamond', Georgia, serif;
+  --vip-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --vip-radius-sm: 3px;
+  --vip-radius-md: 8px;
+  --vip-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --vip-container: min(100% - 72px, 1340px);
+}
+
+@media (max-width: 700px) {
+  :root[data-vip-theme] {
+    --vip-container: calc(100% - 36px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TEMA 1: EDITORIAL PRESTIGE
+   Soğuk porselen beyazı + Derin gece laciverti + Safir mavi + İnce şampanya
+   -------------------------------------------------------------------------- */
+:root[data-vip-theme="editorial"] {
+  --vip-bg: #fafbfd;
+  --vip-bg-elevated: #f2f5fa;
+  --vip-bg-subtle: #e9eff7;
+  --vip-surface: #ffffff;
+  --vip-ink: #091526;
+  --vip-ink-muted: #465568;
+  --vip-ink-soft: #6d7d91;
+  --vip-accent: #1d4e7c;
+  --vip-accent-hover: #14395c;
+  --vip-accent-soft: rgba(29, 78, 124, 0.08);
+  --vip-gold: var(--vip-accent);
+  --vip-border: rgba(9, 21, 38, 0.09);
+  --vip-border-strong: rgba(9, 21, 38, 0.18);
+  --vip-header-bg: rgba(250, 251, 253, 0.86);
+  --vip-hero-bg: #f4f7fb;
+  --vip-hero-overlay: linear-gradient(
+    90deg,
+    #fafbfd 0%,
+    #fafbfd 33%,
+    rgba(250, 251, 253, 0.94) 44%,
+    rgba(244, 247, 251, 0.38) 64%,
+    rgba(9, 21, 38, 0.08) 100%
+  );
+  --vip-btn-primary-bg: #091526;
+  --vip-btn-primary-fg: #ffffff;
+  --vip-btn-primary-hover: #1d4e7c;
+  --vip-shadow-card: 0 14px 36px rgba(9, 21, 38, 0.05);
+  --vip-shadow-hover: 0 24px 52px rgba(9, 21, 38, 0.11);
+  --vip-newsletter-bg: #091526;
+  --vip-newsletter-fg: #f4f7fb;
+  --vip-newsletter-muted: rgba(244, 247, 251, 0.7);
+  --vip-footer-bg: #f2f5fa;
+}
+
+/* --------------------------------------------------------------------------
+   TEMA 2: OBSIDIAN EXECUTIVE
+   Derin klinik obsidyen + Arduvaz cam + Buz mavisi + İnce şampanya detayı
+   -------------------------------------------------------------------------- */
+:root[data-vip-theme="obsidian"] {
+  --vip-bg: #070c15;
+  --vip-bg-elevated: #0c1422;
+  --vip-bg-subtle: #111d30;
+  --vip-surface: #0d1626;
+  --vip-ink: #f1f5f9;
+  --vip-ink-muted: #98a6b8;
+  --vip-ink-soft: #6c7c91;
+  --vip-accent: #7cb0e0;
+  --vip-accent-hover: #a1caee;
+  --vip-accent-soft: rgba(124, 176, 224, 0.12);
+  --vip-gold: var(--vip-accent);
+  --vip-border: rgba(241, 245, 249, 0.09);
+  --vip-border-strong: rgba(124, 176, 224, 0.3);
+  --vip-header-bg: rgba(7, 12, 21, 0.8);
+  --vip-hero-bg: #050911;
+  --vip-hero-overlay: linear-gradient(
+    90deg,
+    #070c15 0%,
+    #070c15 33%,
+    rgba(7, 12, 21, 0.92) 45%,
+    rgba(7, 12, 21, 0.48) 66%,
+    rgba(7, 12, 21, 0.2) 100%
+  );
+  --vip-btn-primary-bg: #f1f5f9;
+  --vip-btn-primary-fg: #070c15;
+  --vip-btn-primary-hover: #7cb0e0;
+  --vip-shadow-card: 0 20px 48px rgba(0, 0, 0, 0.42);
+  --vip-shadow-hover: 0 28px 64px rgba(0, 0, 0, 0.62);
+  --vip-newsletter-bg: #0c1422;
+  --vip-newsletter-fg: #f1f5f9;
+  --vip-newsletter-muted: rgba(241, 245, 249, 0.68);
+  --vip-footer-bg: #050911;
+}
+
+/* --------------------------------------------------------------------------
+   TEMEL YERLEŞİM & GEÇİŞLER
+   -------------------------------------------------------------------------- */
+[data-vip-theme] body {
+  background: var(--vip-bg);
+  color: var(--vip-ink);
+  font-family: var(--vip-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 360ms var(--vip-ease), color 360ms var(--vip-ease);
+}
+
+[data-vip-theme] .alternative-site {
+  background: var(--vip-bg);
+  color: var(--vip-ink);
+  transition: background-color 360ms var(--vip-ease), color 360ms var(--vip-ease);
+}
+
+[data-vip-theme] .alt-container {
+  width: var(--vip-container);
+}
+
+/* --------------------------------------------------------------------------
+   HEADER — BUZLU CAM & MİNİMAL PRESTİJ
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .alt-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--vip-header-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--vip-border);
+  transition: background-color 360ms var(--vip-ease), border-color 360ms var(--vip-ease);
+}
+
+[data-vip-theme] .alt-header-inner {
+  min-height: 82px;
+}
+
+[data-vip-theme] .alt-brand {
+  color: var(--vip-ink);
+  font-family: var(--vip-sans);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  gap: 12px;
+}
+
+[data-vip-theme] .alt-brand-mark {
+  color: var(--vip-accent);
+  font-size: 36px;
+  line-height: 0.8;
+  font-weight: 300;
+}
+
+[data-vip-theme] .alt-brand small {
+  color: var(--vip-ink-soft);
+  font-size: 7px;
+  letter-spacing: 0.22em;
+  margin-top: 4px;
+}
+
+[data-vip-theme] .alt-nav {
+  font-family: var(--vip-sans);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--vip-ink-muted);
+}
+
+[data-vip-theme] .alt-nav a:not(.alt-nav-cta):hover,
+[data-vip-theme] .alt-nav a:not(.alt-nav-cta)[aria-current="location"] {
+  color: var(--vip-ink);
+}
+
+[data-vip-theme] .alt-nav a:not(.alt-nav-cta)::after {
+  background: var(--vip-gold);
+  height: 1px;
+  bottom: -6px;
+}
+
+[data-vip-theme] .alt-nav-cta {
+  background: transparent;
+  color: var(--vip-ink);
+  border: 1px solid var(--vip-border-strong);
+  border-radius: var(--vip-radius-sm);
+  padding: 10px 20px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 240ms var(--vip-ease);
+}
+
+[data-vip-theme] .alt-nav-cta:hover {
+  background: var(--vip-btn-primary-bg);
+  border-color: var(--vip-btn-primary-bg);
+  color: var(--vip-btn-primary-fg);
+}
+
+[data-vip-theme] .alt-menu-toggle {
+  color: var(--vip-ink);
+  border-color: var(--vip-border);
+}
+
+/* --------------------------------------------------------------------------
+   HERO — SİNEMATİK & EDİTORYAL AÇILIŞ
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .alt-hero {
+  min-height: 670px;
+  background: var(--vip-hero-bg);
+  border-bottom: 1px solid var(--vip-border);
+}
+
+[data-vip-theme] .alt-hero-image {
+  inset: 0 0 0 30%;
+  filter: contrast(1.04) saturate(0.92);
+}
+
+[data-vip-theme="obsidian"] .alt-hero-image {
+  filter: brightness(0.78) contrast(1.1) saturate(0.88);
+}
+
+[data-vip-theme] .alt-hero-overlay {
+  background: var(--vip-hero-overlay);
+}
+
+[data-vip-theme] .alt-hero-overlay::after {
+  display: none;
+}
+
+[data-vip-theme] .alt-hero-inner {
+  min-height: 670px;
+}
+
+[data-vip-theme] .alt-hero-copy {
+  max-width: 640px;
+  padding: 84px 0 68px;
+}
+
+[data-vip-theme] .alt-kicker {
+  color: var(--vip-gold);
+  font-family: var(--vip-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+[data-vip-theme] .alt-kicker::before {
+  content: "";
+  width: 26px;
+  height: 1px;
+  background: var(--vip-gold);
+}
+
+[data-vip-theme] .alternative-site .alt-hero .hero-title {
+  font-family: var(--vip-serif);
+  font-weight: 500;
+  font-size: clamp(44px, 5.2vw, 70px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--vip-ink);
+  margin: 0 0 24px;
+}
+
+[data-vip-theme] .alt-hero h1 span,
+[data-vip-theme] .hero-title-emphasis {
+  color: var(--vip-accent);
+  font-style: italic;
+  font-weight: 400;
+}
+
+[data-vip-theme] .alt-hero-copy > p {
+  max-width: 465px;
+  margin: 0 0 36px;
+  color: var(--vip-ink-muted);
+  font-family: var(--vip-sans);
+  font-size: 15.5px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+
+[data-vip-theme] .alt-hero-actions {
+  gap: 14px;
+}
+
+[data-vip-theme] .alt-button {
+  border-radius: var(--vip-radius-sm);
+  padding: 15px 28px;
+  font-family: var(--vip-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: all 260ms var(--vip-ease);
+}
+
+[data-vip-theme] .alt-button-primary {
+  background: var(--vip-btn-primary-bg);
+  color: var(--vip-btn-primary-fg);
+  border-color: var(--vip-btn-primary-bg);
+  box-shadow: none;
+}
+
+[data-vip-theme] .alt-button-primary:hover {
+  background: var(--vip-btn-primary-hover);
+  border-color: var(--vip-btn-primary-hover);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(9, 21, 38, 0.18);
+}
+
+[data-vip-theme="obsidian"] .alt-button-primary:hover {
+  color: #070c15;
+}
+
+[data-vip-theme] .alt-button-light {
+  background: transparent;
+  color: var(--vip-ink);
+  border-color: var(--vip-border-strong);
+}
+
+[data-vip-theme] .alt-button-light:hover {
+  background: var(--vip-accent-soft);
+  border-color: var(--vip-accent);
+  color: var(--vip-ink);
+}
+
+/* Hero Altı Vurgu Şeridi */
+[data-vip-theme] .alt-highlights {
+  margin-top: 62px;
+  padding-top: 28px;
+  border-top: 1px solid var(--vip-border);
+  gap: 28px;
+}
+
+[data-vip-theme] .alt-highlight svg {
+  width: 24px;
+  height: 24px;
+  color: var(--vip-accent);
+}
+
+[data-vip-theme] .alt-highlight strong {
+  color: var(--vip-ink);
+  font-family: var(--vip-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+[data-vip-theme] .alt-highlight span {
+  color: var(--vip-ink-soft);
+  font-size: 11px;
+}
+
+/* --------------------------------------------------------------------------
+   BÖLÜM BAŞLIKLARI & NEFES ALAN BOŞLUKLAR
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .alt-section {
+  padding-top: clamp(72px, 8vw, 114px);
+}
+
+[data-vip-theme] .alt-section-heading {
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--vip-border);
+}
+
+[data-vip-theme] .alt-section-heading h2,
+[data-vip-theme] .home-learning > h2,
+[data-vip-theme] #alt-articles .alt-section-heading h2,
+[data-vip-theme] #alt-webinars .alt-section-heading h2,
+[data-vip-theme] #alt-faculty .alt-section-heading h2 {
+  font-family: var(--vip-serif);
+  font-weight: 500;
+  font-size: clamp(32px, 3.5vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--vip-ink);
+}
+
+[data-vip-theme] .alt-section-heading > a,
+[data-vip-theme] #alt-webinars .alt-section-heading > a {
+  color: var(--vip-accent);
+  font-family: var(--vip-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-vip-theme] .alt-section-heading > a:hover {
+  color: var(--vip-ink);
+}
+
+/* --------------------------------------------------------------------------
+   BENTO ÖĞRENME DENEYİMİ ("Medcast'te nasıl öğrenirsiniz?")
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .home-learning > h2 {
+  margin-bottom: clamp(28px, 3.5vw, 42px);
+}
+
+[data-vip-theme] .home-learning-grid {
+  gap: 18px;
+}
+
+[data-vip-theme] .home-learning-card {
+  border-radius: var(--vip-radius-md);
+  border: 1px solid var(--vip-border);
+  box-shadow: var(--vip-shadow-card);
+  transition: transform 380ms var(--vip-ease), border-color 300ms var(--vip-ease), box-shadow 380ms var(--vip-ease);
+}
+
+[data-vip-theme] .home-learning-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--vip-border-strong);
+  box-shadow: var(--vip-shadow-hover);
+}
+
+[data-vip-theme] .home-learning-card img {
+  transition: transform 700ms var(--vip-ease);
+}
+
+[data-vip-theme] .home-learning-card:hover img {
+  transform: scale(1.03);
+}
+
+[data-vip-theme] .home-learning-label {
+  color: var(--vip-gold);
+  font-family: var(--vip-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+[data-vip-theme] .home-learning-card h3 {
+  font-family: var(--vip-serif);
+  font-weight: 500;
+  font-size: clamp(26px, 2.4vw, 36px);
+  line-height: 1.08;
+}
+
+[data-vip-theme] .home-learning-card p {
+  font-family: var(--vip-sans);
+  font-size: 14px;
+  opacity: 0.86;
+}
+
+[data-vip-theme] .home-learning-action {
+  border-radius: var(--vip-radius-sm);
+  border-color: rgba(255, 255, 255, 0.34);
+  background: rgba(7, 12, 21, 0.45);
+  backdrop-filter: blur(8px);
+  font-family: var(--vip-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px 18px;
+  transition: all 240ms var(--vip-ease);
+}
+
+[data-vip-theme] .home-learning-action:hover {
+  text-decoration: none;
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #091526;
+}
+
+[data-vip-theme="obsidian"] .home-learning-live {
+  background: #0d1829;
+  color: #f1f5f9;
+}
+
+[data-vip-theme="obsidian"] .home-learning-live::before {
+  background: linear-gradient(90deg, rgba(7, 12, 21, 0.94) 0%, rgba(7, 12, 21, 0.78) 42%, transparent 72%);
+}
+
+[data-vip-theme="obsidian"] .home-learning-live .home-learning-label {
+  color: var(--vip-gold);
+}
+
+[data-vip-theme="obsidian"] .home-learning-live .home-learning-action {
+  background: rgba(7, 12, 21, 0.55);
+  border-color: rgba(124, 176, 224, 0.4);
+  color: #f1f5f9;
+}
+
+[data-vip-theme="editorial"] .home-learning-live {
+  background: #eaf0f7;
+  color: #091526;
+}
+
+[data-vip-theme="editorial"] .home-learning-live::before {
+  background: linear-gradient(90deg, rgba(242, 245, 250, 0.96) 0%, rgba(242, 245, 250, 0.85) 38%, transparent 70%);
+}
+
+[data-vip-theme="editorial"] .home-learning-live .home-learning-label {
+  color: var(--vip-accent);
+}
+
+[data-vip-theme="editorial"] .home-learning-live .home-learning-action {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(9, 21, 38, 0.24);
+  color: #091526;
+}
+
+[data-vip-theme="editorial"] .home-learning-live .home-learning-action:hover {
+  background: #091526;
+  border-color: #091526;
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   RADYOLOJİ DÜNYASINDAN (EDİTORYAL MAKALELER)
+   -------------------------------------------------------------------------- */
+[data-vip-theme] #alt-article-list {
+  gap: 28px;
+}
+
+[data-vip-theme] #alt-article-list .alt-editorial {
+  border-bottom: 1px solid var(--vip-border);
+  transition: border-color 280ms var(--vip-ease);
+}
+
+[data-vip-theme] #alt-article-list .alt-editorial:hover {
+  border-bottom-color: var(--vip-accent);
+}
+
+[data-vip-theme] .alt-article-image {
+  border-radius: var(--vip-radius-sm);
+  aspect-ratio: 16 / 10;
+  background: var(--vip-bg-subtle);
+}
+
+[data-vip-theme] .alt-article-category {
+  color: var(--vip-accent);
+  font-family: var(--vip-sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+[data-vip-theme] #alt-article-list .alt-card-body h3 {
+  font-family: var(--vip-serif);
+  font-weight: 600;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.22;
+  color: var(--vip-ink);
+  transition: color 220ms var(--vip-ease);
+}
+
+[data-vip-theme] #alt-article-list .alt-editorial:hover h3 {
+  color: var(--vip-accent);
+}
+
+[data-vip-theme] #alt-article-list .alt-card-body p {
+  color: var(--vip-ink-muted);
+  font-size: 13.5px;
+  line-height: 1.68;
+}
+
+/* --------------------------------------------------------------------------
+   ONLINE EĞİTİMLER (VIP EĞİTİM KARTLARI)
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .alt-webinars {
+  margin-top: clamp(72px, 8vw, 114px);
+  padding: clamp(64px, 7vw, 96px) 0;
+  background: var(--vip-bg-elevated);
+  border-top: 1px solid var(--vip-border);
+  border-bottom: 1px solid var(--vip-border);
+}
+
+[data-vip-theme] #alt-webinars #alt-course-list {
+  gap: 22px;
+}
+
+[data-vip-theme] .catalog-card {
+  background: var(--vip-surface);
+  border: 1px solid var(--vip-border);
+  border-radius: var(--vip-radius-md);
+  box-shadow: var(--vip-shadow-card);
+  transition: transform 340ms var(--vip-ease), border-color 260ms var(--vip-ease), box-shadow 340ms var(--vip-ease);
+}
+
+[data-vip-theme] .catalog-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--vip-border-strong);
+  box-shadow: var(--vip-shadow-hover);
+}
+
+[data-vip-theme] .catalog-card-body {
+  padding: 22px;
+}
+
+[data-vip-theme] .catalog-card h3 {
+  font-family: var(--vip-serif);
+  font-weight: 600;
+  font-size: clamp(20px, 1.65vw, 24px);
+  line-height: 1.2;
+  color: var(--vip-ink);
+  margin-bottom: 10px;
+}
+
+[data-vip-theme] .catalog-card h3 a:hover {
+  color: var(--vip-accent);
+}
+
+[data-vip-theme] .catalog-card-description {
+  color: var(--vip-ink-muted);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+[data-vip-theme] .catalog-card-meta {
+  border-top: 1px solid var(--vip-border);
+  color: var(--vip-ink-soft);
+  font-size: 12px;
+  padding-top: 16px;
+}
+
+[data-vip-theme] .catalog-card-sample {
+  border-radius: var(--vip-radius-sm);
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(7, 12, 21, 0.8);
+  backdrop-filter: blur(8px);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+[data-vip-theme] .catalog-card-sample:hover {
+  background: var(--vip-accent);
+  border-color: var(--vip-accent);
+  color: #ffffff;
+}
+
+[data-vip-theme="obsidian"] .catalog-card-sample:hover {
+  color: #070c15;
+}
+
+/* --------------------------------------------------------------------------
+   EĞİTMENLER
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .alt-faculty {
+  padding-bottom: clamp(72px, 8vw, 116px);
+}
+
+[data-vip-theme] #alt-faculty .alt-section-heading p {
+  color: var(--vip-ink-muted);
+}
+
+[data-vip-theme] .faculty-portrait {
+  border-radius: var(--vip-radius-sm);
+  border: 1px solid var(--vip-border);
+  filter: grayscale(14%) contrast(1.04);
+  transition: filter 360ms var(--vip-ease), transform 360ms var(--vip-ease);
+}
+
+[data-vip-theme] #alt-faculty .alt-faculty-card:hover .faculty-portrait {
+  filter: grayscale(0%) contrast(1.06);
+  transform: translateY(-2px);
+}
+
+[data-vip-theme] #alt-faculty .alt-faculty-card h3 {
+  font-family: var(--vip-serif);
+  font-weight: 600;
+  font-size: clamp(20px, 1.7vw, 24px);
+  color: var(--vip-ink);
+  margin-top: 16px;
+}
+
+[data-vip-theme] #alt-faculty .alt-faculty-card p,
+[data-vip-theme] .faculty-photo-note {
+  color: var(--vip-ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   BÜLTEN & FOOTER
+   -------------------------------------------------------------------------- */
+[data-vip-theme] .alt-newsletter {
+  background: var(--vip-newsletter-bg);
+  color: var(--vip-newsletter-fg);
+  padding: 56px 0;
+  border-top: 1px solid var(--vip-border);
+}
+
+[data-vip-theme] .alt-newsletter-icon {
+  background: rgba(124, 176, 224, 0.14);
+  color: #9bc5ec;
+  border: 1px solid rgba(124, 176, 224, 0.28);
+}
+
+[data-vip-theme] .alt-newsletter h2 {
+  font-family: var(--vip-serif);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+[data-vip-theme] .alt-newsletter-intro p,
+[data-vip-theme] .alt-newsletter-signup > p {
+  color: var(--vip-newsletter-muted);
+}
+
+[data-vip-theme] .alt-newsletter-fields input {
+  border-radius: var(--vip-radius-sm) 0 0 var(--vip-radius-sm);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--vip-newsletter-fg);
+}
+
+[data-vip-theme] .alt-newsletter-fields button {
+  border-radius: 0 var(--vip-radius-sm) var(--vip-radius-sm) 0;
+  background: var(--vip-gold);
+  color: #070c15;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+[data-vip-theme] .alt-footer {
+  background: var(--vip-footer-bg);
+  color: var(--vip-ink);
+  padding: 64px 0 28px;
+  border-top: 1px solid var(--vip-border);
+}
+
+[data-vip-theme] .alt-footer-column h2 {
+  color: var(--vip-ink);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+[data-vip-theme] .alt-footer-brand p,
+[data-vip-theme] .alt-footer-column a,
+[data-vip-theme] .alt-footer-column p,
+[data-vip-theme] .alt-footer-bottom {
+  color: var(--vip-ink-muted);
+}
+
+[data-vip-theme] .alt-footer-column a:hover {
+  color: var(--vip-accent);
+}
+
+[data-vip-theme] .alt-back-to-top {
+  background: transparent;
+  border: 1px solid var(--vip-border-strong);
+  color: var(--vip-ink);
+  border-radius: var(--vip-radius-sm);
+}
+
+[data-vip-theme] .alt-back-to-top:hover {
+  background: var(--vip-btn-primary-bg);
+  border-color: var(--vip-btn-primary-bg);
+  color: var(--vip-btn-primary-fg);
+}
+
+/* --------------------------------------------------------------------------
+   CANLI TEMA ÖNİZLEME ÇUBUĞU (Karşılaştırma İçin)
+   -------------------------------------------------------------------------- */
+.vip-switcher {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(9, 21, 38, 0.92);
+  border: 1px solid rgba(124, 176, 224, 0.3);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  font-family: var(--vip-sans);
+}
+
+.vip-switcher-label {
+  color: #9bc5ec;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0 10px 0 12px;
+}
+
+.vip-switcher button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 14px;
+  background: transparent;
+  color: rgba(241, 245, 249, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 220ms var(--vip-ease);
+}
+
+.vip-switcher button:hover {
+  color: #ffffff;
+}
+
+.vip-switcher button[aria-pressed="true"] {
+  background: #f1f5f9;
+  color: #091526;
+}
+
+@media (max-width: 640px) {
+  .vip-switcher {
+    right: 12px;
+    left: 12px;
+    bottom: 12px;
+    justify-content: space-between;
+  }
+  .vip-switcher-label {
+    display: none;
+  }
+  .vip-switcher button {
+    flex: 1;
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+}
