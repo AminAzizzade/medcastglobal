@@ -15,7 +15,7 @@ const siteCourses = [
     "module": 1,
     "intro": "Beyin MRG incelemelerinde temel sekansları ayırt etmeyi ve kesitsel nöroanatomiyi sistematik olarak değerlendirmeyi öğrenin.",
     "sampleTitles": ["Temel MRG sekansları", "Kesitsel nöroanatomi"],
-    "samplePosters": ["assets/Demiyelinizan Hastalıklarda MRG.jpeg", "assets/Temel Nöroradyoloji İlkeleri–2.jpeg"],
+    "samplePosters": ["assets/egitim-05.jpg", "assets/egitim-02.jpg"],
     "topics": [
       ["Temel MRG sekansları", "T1, T2 ve FLAIR sekanslarının özellikleri ve görüntü değerlendirmeye katkıları."],
       ["DWI ve SWI’ye giriş", "Difüzyon ve duyarlılık ağırlıklı görüntülemenin temel kavramları."],
@@ -35,7 +35,7 @@ const siteCourses = [
     "series": "Nöroradyoloji serisi",
     "accessDuration": "2 ay erişim",
     "recordingAvailable": true,
-    "image": "assets/Temel Nöroradyoloji İlkeleri–1.jpeg"
+    "image": "assets/egitim-01.jpg"
   },
   {
     "title": "Temel Nöroradyoloji İlkeleri – 2",
@@ -65,7 +65,7 @@ const siteCourses = [
     "series": "Nöroradyoloji serisi",
     "accessDuration": "2 ay erişim",
     "recordingAvailable": true,
-    "image": "assets/Temel Nöroradyoloji İlkeleri–2.jpeg"
+    "image": "assets/egitim-02.jpg"
   },
   {
     "title": "Sıfırdan Spinal MRG",
@@ -92,7 +92,7 @@ const siteCourses = [
     "instructor": "Doç. Dr. Mert Örnek",
     "accessDuration": "2 ay erişim",
     "recordingAvailable": true,
-    "image": "assets/Sıfırdan Spinal MRG.jpeg"
+    "image": "assets/egitim-03.jpg"
   },
   {
     "title": "MR Anjiyografi ve SVST",
@@ -119,7 +119,7 @@ const siteCourses = [
     "instructor": "Doç. Dr. Mert Örnek",
     "accessDuration": "2 ay erişim",
     "recordingAvailable": true,
-    "image": "assets/MR Anjiyografi & SVST.jpeg"
+    "image": "assets/egitim-04.jpg"
   },
   {
     "title": "Demiyelinizan Hastalıklarda MRG",
@@ -146,6 +146,6 @@ const siteCourses = [
     "instructor": "Doç. Dr. Mert Örnek",
     "accessDuration": "2 ay erişim",
     "recordingAvailable": true,
-    "image": "assets/Demiyelinizan Hastalıklarda MRG.jpeg"
+    "image": "assets/egitim-05.jpg"
   }
 ];

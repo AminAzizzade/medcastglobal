@@ -189,10 +189,10 @@ img { display: block; max-width: 100%; }
 }
 
 .hero-copy h1 em {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  font-size: 1.1em;
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1em;
   color: #9ed0ff;
 }
 
@@ -297,22 +297,46 @@ img { display: block; max-width: 100%; }
   color: rgba(255, 255, 255, 0.72);
 }
 
-/* Urbanet Tarzı Hero Sağ Alt Yüzen Beyaz Kart */
+/* Urbanet Tarzı Hero Sağ Alt Yüzen Beyaz Kart (Yumuşak Dikkat Çekici Parlama) */
+@keyframes float-card-pulse {
+  0%, 100% {
+    transform: translateY(0);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28), 0 0 0 0 rgba(158, 208, 255, 0.45);
+    border-color: rgba(255, 255, 255, 0.9);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.34), 0 0 0 8px rgba(158, 208, 255, 0), 0 0 26px rgba(158, 208, 255, 0.42);
+    border-color: #9ed0ff;
+  }
+}
+
+@keyframes badge-dot-blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.28; transform: scale(0.75); }
+}
+
 .hero-float-card {
   justify-self: end;
   width: min(100%, 310px);
   padding: 20px;
   border-radius: var(--radius-md);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
   color: var(--ink);
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+  animation: float-card-pulse 2.4s ease-in-out infinite;
+}
+
+.hero-float-card:hover {
+  animation-play-state: paused;
 }
 
 .float-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-size: 11px;
   font-weight: 700;
   color: var(--brand);
@@ -320,6 +344,22 @@ img { display: block; max-width: 100%; }
   padding: 4px 10px;
   border-radius: 999px;
   margin-bottom: 10px;
+}
+
+.float-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: badge-dot-blink 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float-card,
+  .float-badge::before {
+    animation: none;
+  }
 }
 
 .hero-float-card h3 {
@@ -786,12 +826,13 @@ img { display: block; max-width: 100%; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 22%;
 }
 
 .showcase-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(13, 29, 51, 0.1) 0%, rgba(13, 29, 51, 0.72) 100%);
+  background: linear-gradient(180deg, rgba(11, 25, 44, 0.14) 0%, rgba(11, 25, 44, 0.72) 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
