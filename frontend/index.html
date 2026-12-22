@@ -1,127 +1,384 @@
-﻿<!doctype html>
-<html lang="tr" data-theme="v3" data-vip-theme="editorial">
+<!doctype html>
+<html lang="tr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Hekimler için bilimsel ve vaka temelli radyoloji eğitimleri.">
   <title>Medcast Global | Akademik Radyoloji Eğitimleri</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles/base/theme.css">
-  <link rel="stylesheet" href="styles/base/reset.caf0327.css">
-  <link rel="stylesheet" href="styles/base/legacy-home.caf0327.css">
-  <link rel="stylesheet" href="styles/base/site.caf0327.css">
-  <link rel="stylesheet" href="styles/components/header.caf0327.css">
-  <link rel="stylesheet" href="styles/pages/home.css">
-  <link rel="stylesheet" href="styles/components/cards.caf0327.css">
-  <link rel="stylesheet" href="styles/components/footer.caf0327.css">
-  <link rel="stylesheet" href="styles/responsive.caf0327.css">
-  <link rel="stylesheet" href="styles/components/course-cards.css">
-  <link rel="stylesheet" href="styles/pages/home-vip.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/pages/home-yeni.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner shell">
-      <a class="brand" href="#anasayfa" aria-label="Medcast Global ana sayfa"><span class="brand-arc"></span><span class="brand-name">Medcast <strong>Global</strong><sup>®</sup></span><span class="brand-subtitle">ACADEMIC RADIOLOGY EDUCATION</span></a>
-      <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span><span></span></button>
-      <nav class="main-nav" aria-label="Ana menü">
-        <a class="active" href="#anasayfa">Ana Sayfa</a><a href="#egitimler">Eğitimler <span>⌄</span></a><a href="#vakalar">Vaka Kütüphanesi</a><a href="#icerikler">Bilimsel İçerikler <span>⌄</span></a><a href="#etkinlikler">Etkinlikler <span>⌄</span></a><a href="#egitmenler">Eğitmenler</a><a href="#hakkimizda">Hakkımızda</a>
-        <button class="search-toggle" aria-label="Ara"><span class="search-icon"></span></button><a class="button button-outline nav-button" href="#iletisim">Giriş Yap</a><a class="button button-primary nav-button" href="#iletisim">Üye Ol</a>
-      </nav>
-    </div>
-  </header>
 
-  <main id="anasayfa">
-    <section class="hero">
-      <div class="hero-image" role="img" aria-label="Radyoloji görüntülerini inceleyen hekim"></div>
-      <div class="hero-wash"></div>
-      <div class="hero-content shell"><div class="hero-copy"><p class="eyebrow">BİLGİDEN KLİNİK DENEYİME</p><h1>Radyolojide<br>Sistematik, Bilimsel ve<br>Vaka Temelli Eğitim</h1><p class="hero-description">Hekimler için, temel bilgiden ileri düzeye,<br>kanıta dayalı ve klinik pratiğe odaklı radyoloji eğitimleri.</p><div class="hero-actions"><a class="button button-primary" href="#egitimler">Eğitim Kataloğunu İncele <span>⟶</span></a><a class="button button-outline" href="#hakkimizda"><span class="play-icon">▷</span> Medcast’i Tanıyın</a></div></div></div>
-      <div class="hero-signature"><em>Medcast Global<sup>®</sup></em><span>INTERNATIONAL<br>MEDICAL EDUCATION</span></div>
+  <!-- HERO + ŞEFFAF MENÜ + YÜZEN ÖNİZLEME KARTI -->
+  <div class="hero-outer">
+    <section class="hero-stage">
+      <img class="hero-bg" src="assets/radiology-hero.png" alt="Üç ekranlı PACS istasyonunda MRG kesitlerini inceleyen hekim">
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <header class="top-nav">
+        <a class="brand" href="index.html">
+          <span class="brand-icon" aria-hidden="true">◎</span>
+          <span>Medcast Global</span>
+        </a>
+        <nav class="nav-links" aria-label="Ana menü">
+          <a href="index.html">Ana Sayfa</a>
+          <a href="egitimler.html">Eğitimler</a>
+        </nav>
+        <div class="nav-auth" id="nav-auth">
+          <button type="button" class="btn btn-glass nav-auth-btn" data-open-auth="login">Giriş Yap</button>
+          <button type="button" class="btn btn-white nav-auth-btn" data-open-auth="register">Hesap Oluştur</button>
+        </div>
+      </header>
+
+      <div class="hero-body">
+        <div class="hero-copy">
+          <h1><em>Görüntüyü anlayın,</em><br>klinik bilginizi derinleştirin.</h1>
+          <p>Radyoloji ve nöroloji alanında çalışan asistan ve uzman hekimler için sistematik, vaka temelli çevrim içi eğitimler ve bilimsel içerikler.</p>
+          <div class="hero-actions">
+            <a class="btn btn-white" href="#egitimler">Eğitimleri İncele</a>
+            <a class="btn btn-glass" href="detay.html?tur=egitim&id=0#ornek-video">▷ Örnek Dersi İzle</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="hero-proof-text">
+              <strong>Akademik Eğitmen Kadrosu</strong>
+              <small>Canlı oturumlar · 2 ay kayıt erişimi</small>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-float-card" aria-label="Öne çıkan eğitim">
+          <span class="float-badge">Yaklaşan Canlı Eğitim</span>
+          <h3>Temel Nöroradyoloji İlkeleri – 1</h3>
+          <p>26 Nisan 2026 · 2,5 saat · Doç. Dr. Mert Örnek</p>
+          <a class="btn btn-dark" href="detay.html?tur=egitim&id=0">Programı İncele</a>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- HERO ALTINA TAŞAN YÜZEN HIZLI EĞİTİM BULUCU -->
+  <div class="finder-wrap">
+    <form class="finder-bar" id="quick-finder">
+      <div class="finder-field">
+        <label for="f-topic">Uzmanlık / Konu</label>
+        <select id="f-topic">
+          <option value="">Tüm Nöroradyoloji Konuları</option>
+          <option value="Temel">Temel MRG Sekansları</option>
+          <option value="Spinal">Spinal MRG</option>
+          <option value="Anjiyografi">MR Anjiyografi &amp; SVST</option>
+          <option value="Demiyelinizan">Demiyelinizan Hastalıklar</option>
+        </select>
+      </div>
+      <div class="finder-field">
+        <label for="f-level">Hedef Düzey</label>
+        <select id="f-level">
+          <option value="">Asistan &amp; Uzman Hekimler</option>
+          <option value="temel">Temel Yaklaşım</option>
+          <option value="ileri">İleri Vaka Değerlendirme</option>
+        </select>
+      </div>
+      <div class="finder-field">
+        <label for="f-format">Eğitim Formatı</label>
+        <select id="f-format">
+          <option value="">Canlı Ders + 2 Ay Kayıt</option>
+          <option value="canli">Sadece Canlı Webinar</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn-brand">Eğitim Bul →</button>
+    </form>
+  </div>
+
+  <main>
+    <!-- BÖLÜM 1: MEDCAST GLOBAL YAKLAŞIMI (4 GÖRSELLİ KLİNİK İLKE) -->
+    <section class="section wrap" id="yaklasim">
+      <div class="split-head">
+        <h2>Eğitim Yaklaşımımız</h2>
+      </div>
+      <div class="editorial-principles">
+        <article class="principle-card">
+          <div class="principle-media">
+            <img src="assets/ilke-01.jpg" alt="Sistematik MRG plaklarını inceleyen hekim" loading="lazy">
+          </div>
+          <div class="principle-copy">
+            <span class="principle-step">İlke 01</span>
+            <h3>Adım adım öğrenme</h3>
+            <p>Temel kavramlardan ileri düzey değerlendirmelere uzanan sistematik bir öğrenme yolu sunuyoruz.</p>
+          </div>
+        </article>
+        <article class="principle-card">
+          <div class="principle-media">
+            <img src="assets/ilke-02.jpg" alt="MRG bulgusunu birlikte değerlendiren iki hekim" loading="lazy">
+          </div>
+          <div class="principle-copy">
+            <span class="principle-step">İlke 02</span>
+            <h3>Vakalarla klinik düşünme</h3>
+            <p>Görüntüleme bulgularını klinik bağlamıyla birlikte ele alıyor, olası tanıları ve gerekçeleri tartışıyoruz.</p>
+          </div>
+        </article>
+        <article class="principle-card">
+          <div class="principle-media">
+            <img src="assets/ilke-03.jpg" alt="T2 ve FLAIR beyin MRG kesitlerini karşılaştıran hekim" loading="lazy">
+          </div>
+          <div class="principle-copy">
+            <span class="principle-step">İlke 03</span>
+            <h3>Tanısal tuzakları tanıma</h3>
+            <p>Sık yorum hatalarını, normal varyantları ve yanıltıcı bulguları gerçek kesitler üzerinden inceliyoruz.</p>
+          </div>
+        </article>
+        <article class="principle-card">
+          <div class="principle-media">
+            <img src="assets/ilke-04.jpg" alt="Çift PACS ekranında beyin MRG raporlayan radyoloji uzmanı" loading="lazy">
+          </div>
+          <div class="principle-copy">
+            <span class="principle-step">İlke 04</span>
+            <h3>Bilgiyi pratiğe aktarma</h3>
+            <p>Öğrenilen bilgiyi sistematik görüntü değerlendirme ve günlük raporlama yaklaşımıyla ilişkilendiriyoruz.</p>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="benefits" aria-label="Eğitim özellikleri"><div class="benefit-grid shell" id="benefits"></div></section>
-
-    <section class="courses section-shell" id="egitimler"><div class="section-heading"><div><p class="section-kicker">ÖĞRENMEYE DEVAM EDİN</p><h2>Güncel Eğitimlerimiz</h2></div><a class="text-link" href="#course-list">Tüm Eğitimleri Gör <span>⟶</span></a></div><div class="course-wrap"><button class="slider-arrow previous" aria-label="Önceki eğitimler">←</button><div class="course-grid" id="course-list"></div><button class="slider-arrow next" aria-label="Sonraki eğitimler">→</button></div></section>
-
-    <div class="content-grid section-shell">
-      <section class="feature-card case-card" id="vakalar"><div class="card-heading"><span class="line-icon" data-icon="folder"></span><h2>Vaka Temelli Öğrenme</h2></div><div class="case-copy"><p>Gerçek klinik vakalarla tanısal düşünme, ayırıcı tanı ve raporlama becerilerinizi geliştirin.</p><a class="text-link" href="#iletisim">Vaka Kütüphanesine Git <span>⟶</span></a></div></section>
-      <section class="feature-card events-card" id="etkinlikler"><div class="card-heading"><span class="line-icon" data-icon="calendar"></span><h2>Yaklaşan Etkinlikler</h2></div><div id="event-list"></div></section>
-      <section class="feature-card science-card" id="icerikler"><div class="card-heading"><span class="line-icon" data-icon="book"></span><h2>Bilimsel İçerikler</h2></div><div class="science-copy"><ul><li>Seçili Makale Özetleri ve Klinik Yorumlar</li><li>Güncel Kılavuzlar ve Öneriler</li><li>Radyolojide Yapay Zekâ</li><li>Eğitim ve Öğrenme Stratejileri</li></ul><a class="text-link" href="#iletisim">Tüm İçerikleri Gör <span>⟶</span></a></div><div class="journal" aria-hidden="true"><i>Radiology</i><b>AJNR</b><em>RadioGraphics</em></div></section>
-      <section class="feature-card teachers-card" id="egitmenler"><div class="card-heading"><span class="line-icon" data-icon="users"></span><h2>Eğitmenlerimiz</h2></div><div class="teacher-list" id="teacher-list"></div></section>
-      <section class="feature-card certificate-card" id="hakkimizda"><div class="card-heading"><span class="line-icon" data-icon="award"></span><h2>Akreditasyon &amp; Sertifika</h2></div><p>Eğitimlerimizde katılım belgesi ve/veya<br>başarı sertifikası sunulmaktadır.</p><div class="certificate" aria-hidden="true"><small>Medcast Global</small><strong>Katılım Sertifikası</strong><span>✺</span></div></section>
-    </div>
-  </main>
-  <footer id="iletisim"><div class="section-shell footer-inner"><span>Medcast Global <small>· Academic Radiology Education</small></span><span>Bilgiyle gelişen bir radyoloji topluluğu.</span></div></footer>
-  <div class="alternative-site" id="alternative-site">
-    <div id="alt-home" data-shared-header></div>
-    <main>
-      <section class="alt-hero"><div class="alt-hero-image" role="img" aria-label="Radyoloji görüntülerini inceleyen hekim"><div class="alt-scan-mask" aria-hidden="true"><span class="alt-scan-line"></span></div></div><div class="alt-hero-overlay"></div><div class="alt-container alt-hero-inner"><div class="alt-hero-copy"><span class="alt-kicker">GÖRÜNTÜDEN ÖTE.</span><h1 class="hero-title"><span class="hero-title-emphasis">Görüntüyü anlayın.</span><br>Bilginizi derinleştirin.</h1><p>Hekimlere yönelik çevrim içi radyoloji eğitimleri, bilimsel içerikler ve vaka temelli öğrenme.</p><div class="alt-hero-actions"><a class="alt-button alt-button-primary" href="#alt-webinars">Eğitimleri incele</a><a class="alt-button alt-button-light" href="icerikler.html">İçerikleri keşfet</a></div><div class="alt-highlights" id="alt-highlights"></div></div></div></section>
-      <section class="alt-section alt-container home-learning" aria-labelledby="home-learning-title">
-        <h2 id="home-learning-title">Medcast’te nasıl öğrenirsiniz?</h2>
-        <div class="home-learning-grid">
-          <article class="home-learning-card home-learning-case">
-            <img src="assets/Pen annotating axial brain MRI scans-2.png" alt="" width="1328" height="1184" loading="lazy" decoding="async">
-            <div class="home-learning-copy">
-              <span class="home-learning-label">VAKA İNCELEMELERİ</span>
-              <h3>İlk bakışta ne görüyorsunuz?</h3>
-              <p>Kesiti inceleyin, eğitmenin yorumuyla karşılaştırın.</p>
-              <a class="home-learning-action" href="icerikler.html?kategori=vaka#yayinlar">Vakayı incele <span aria-hidden="true">→</span></a>
-            </div>
-          </article>
-          <article class="home-learning-card home-learning-live">
-            <img src="assets/Clinical MRI lesson on laptop-3.png" alt="" width="1746" height="901" loading="lazy" decoding="async">
-            <div class="home-learning-copy">
-              <span class="home-learning-label">ÇEVRİM İÇİ DERS</span>
-              <h3>Bir derse konuk olun.</h3>
-              <a class="home-learning-action" href="detay.html?tur=egitim&amp;id=0#ornek-video"><span aria-hidden="true">▷</span> Örnek dersi izle</a>
-            </div>
-          </article>
-          <article class="home-learning-card home-learning-recording">
-            <img src="assets/Midnight sagittal MRI playback tile-1.png" alt="" width="1852" height="849" loading="lazy" decoding="async">
-            <div class="home-learning-copy">
-              <span class="home-learning-label">DERS KAYITLARI</span>
-              <h3><a href="egitimler.html#egitim-katalog" aria-label="Ders kayıtlarını eğitim kataloğunda incele">O anı yeniden izleyin.</a></h3>
-              <p>İstediğiniz bölüme geri dönün.</p>
-            </div>
-          </article>
-        </div>
-      </section>
-      <section class="alt-section alt-container" id="alt-articles"><div class="alt-section-heading"><div><span class="alt-kicker">GÜNCEL BİLGİ, KLİNİK BAKIŞ</span><h2>Radyoloji Dünyasından</h2></div><a href="icerikler.html">Tüm içerikleri gör <span>→</span></a></div><div class="alt-card-grid" id="alt-article-list"></div></section>
-      <section class="alt-section alt-webinars" id="alt-webinars"><div class="alt-container"><div class="alt-section-heading"><div><span class="alt-kicker">BİRLİKTE ÖĞRENELİM</span><h2>Online Eğitimlerimiz</h2></div><a href="egitimler.html">Tüm eğitimleri gör <span>→</span></a></div><div class="alt-card-grid" id="alt-course-list"></div></div></section>
-      <section class="alt-section alt-container alt-faculty" id="alt-faculty" aria-labelledby="faculty-heading">
-        <header class="alt-section-heading">
+    <!-- BÖLÜM 2: ÖNE ÇIKAN EĞİTİMLER (1 ÖNE ÇIKAN + 4 DENGELİ KART) -->
+    <section class="courses-band" id="egitimler">
+      <div class="wrap">
+        <div class="band-head">
           <div>
-            <h2 id="faculty-heading">Eğitmenlerimiz</h2>
-            <p>Eğitmenlerimizin çalışma alanlarını keşfedin.</p>
+            <h2>Online Eğitimlerimiz</h2>
+            <p>Temel sekanslardan ileri vaka analizine yapılandırılmış canlı nöroradyoloji programları.</p>
           </div>
-          <a href="egitmenler.html">Eğitmenleri gör</a>
-        </header>
-        <div class="alt-faculty-grid" id="alt-faculty-list"></div>
-        <small class="faculty-photo-note">Görseller temsilidir.</small>
-      </section>
-    </main>
-    <div data-shared-footer></div>
-  </div>
-  <dialog class="search-dialog"><form method="dialog"><button class="close-search" aria-label="Kapat">×</button><label for="site-search">Ne aramıştınız?</label><div class="search-input-wrap"><input id="site-search" type="search" placeholder="Eğitim veya konu ara..." autocomplete="off"><button type="submit" aria-label="Ara">→</button></div><p class="search-hint">Eğitim başlıklarında arama yapın.</p><div class="search-results"></div></form></dialog>
-  <script src="scripts/components/header.caf0327.js"></script>
-  <script src="scripts/components/footer.js"></script>
-  <script src="scripts/components/shell.caf0327.js"></script>
+          <a class="band-link" href="egitimler.html">Tüm Eğitimleri Filtrele →</a>
+        </div>
+        <div id="featured-course"></div>
+        <div class="course-grid" id="new-course-list"></div>
+      </div>
+    </section>
+
+    <!-- BÖLÜM 3: BÜYÜK ÖRNEK DERS VİTRİNİ -->
+    <section class="section wrap">
+      <div class="split-head">
+        <h2>Bir Derse Konuk Olun</h2>
+      </div>
+      <a class="showcase-card" href="detay.html?tur=egitim&id=0#ornek-video" style="display:block">
+        <img src="assets/vitrin-ders.jpg" alt="Beyin MRG ekranı önünde canlı ders sunan kıdemli radyoloji eğitmeni">
+        <div class="showcase-overlay">
+          <span class="play-circle" aria-hidden="true">▶</span>
+          <h3>Örnek Dersi İzleyin</h3>
+          <p>Temel Nöroradyoloji İlkeleri – 1</p>
+        </div>
+      </a>
+    </section>
+
+    <!-- BÜLTEN KARTI -->
+    <section class="wrap">
+      <div class="cta-banner">
+        <div>
+          <h2>Gelişmelerden Haberdar Olun</h2>
+          <p>Yeni canlı eğitim tarihleri ve bilimsel içerikler yayınlandığında haber alın.</p>
+        </div>
+        <div class="cta-form">
+          <input type="email" placeholder="E-posta adresiniz" disabled aria-label="E-posta adresiniz">
+          <button type="button" class="btn btn-white" disabled>Yakında</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <strong>Medcast Global · Academic Radiology Education</strong>
+      <nav class="footer-links" aria-label="Alt menü">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="egitimler.html">Eğitimler</a>
+      </nav>
+      <span>© Medcast Global. Tüm hakları saklıdır.</span>
+    </div>
+  </footer>
+
+  <!-- HESAP OLUŞTUR / GİRİŞ YAP MODALI -->
+  <dialog class="auth-modal" id="auth-modal" aria-labelledby="auth-modal-title">
+    <div class="auth-inner">
+      <div class="auth-top">
+        <h2 id="auth-modal-title">Medcast Global Hesabı</h2>
+        <button type="button" class="auth-close" id="auth-close" aria-label="Kapat">×</button>
+      </div>
+      <div class="auth-tabs" role="tablist">
+        <button type="button" role="tab" data-auth-tab="register" aria-selected="true">Hesap Oluştur</button>
+        <button type="button" role="tab" data-auth-tab="login" aria-selected="false">Giriş Yap</button>
+      </div>
+      <form class="auth-form" id="auth-form">
+        <div class="field" data-register-only>
+          <label for="auth-name">Ad Soyad</label>
+          <input id="auth-name" type="text" placeholder="Örn. Dr. Selin Kaya" required>
+        </div>
+        <div class="field" data-register-only>
+          <label for="auth-branch">Unvan / Branş</label>
+          <select id="auth-branch">
+            <option>Radyoloji Asistanı</option>
+            <option>Radyoloji Uzmanı</option>
+            <option>Nöroloji Asistanı</option>
+            <option>Nöroloji Uzmanı</option>
+            <option>Diğer Hekim</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="auth-email">E-posta</label>
+          <input id="auth-email" type="email" placeholder="ornek@hastane.edu.tr" required>
+        </div>
+        <div class="field">
+          <label for="auth-pass">Şifre</label>
+          <input id="auth-pass" type="password" placeholder="••••••••" minlength="6" required>
+        </div>
+        <button type="submit" class="btn btn-brand" id="auth-submit">Hesap Oluştur</button>
+      </form>
+    </div>
+  </dialog>
+
   <script src="scripts/data/courses.js"></script>
-  <script src="scripts/data/articles.js"></script>
-  <script src="scripts/data/home.caf0327.js"></script>
-  <script src="scripts/data/site-data.js"></script>
-  <script src="scripts/components/icons.caf0327.js"></script>
-  <script src="scripts/pages/legacy-home.js"></script>
-  <script src="scripts/components/course-cards.js"></script>
-  <script src="scripts/data/faculty.js"></script>
-  <div class="vip-switcher" role="group" aria-label="Tema Önizleme">
-    <span class="vip-switcher-label">Önizleme</span>
-    <button type="button" data-set-vip="original" aria-pressed="false">Orijinal</button>
-    <button type="button" data-set-vip="editorial" aria-pressed="true">Editorial Prestige</button>
-    <button type="button" data-set-vip="obsidian" aria-pressed="false">Obsidian Executive</button>
-  </div>
-  <script src="scripts/pages/home.js"></script>
-  <script src="scripts/pages/home-vip.js"></script>
+  <script>
+    (function () {
+      var featuredBox = document.getElementById('featured-course');
+      var courseList = document.getElementById('new-course-list');
+      function renderCourses(list) {
+        if (!courseList || !list.length) return;
+        var first = list[0];
+        var rest = list.slice(1);
+        if (featuredBox && first) {
+          var fc = first.course;
+          var fi = first.index;
+          featuredBox.innerHTML =
+            '<article class="featured-course-card">' +
+              '<a class="featured-media" href="detay.html?tur=egitim&id=' + fi + '">' +
+                '<img src="' + fc.image + '" alt="" loading="lazy">' +
+                '<div class="course-pills">' +
+                  '<span class="glass-pill">● Yaklaşan Canlı Eğitim</span>' +
+                  '<span class="glass-pill">' + fc.duration + '</span>' +
+                '</div>' +
+              '</a>' +
+              '<div class="featured-body">' +
+                '<span class="featured-eyebrow">' + (fc.route ? ('Aşama ' + fc.route.step + ' · ' + fc.route.stage) : 'Nöroradyoloji') + ' · ' + fc.date + '</span>' +
+                '<h3><a href="detay.html?tur=egitim&id=' + fi + '">' + fc.title + '</a></h3>' +
+                '<p>' + fc.description + '</p>' +
+                '<div class="featured-meta">' +
+                  '<span>' + (fc.instructor || 'Doç. Dr. Mert Örnek') + '</span>' +
+                  '<span>·</span>' +
+                  '<span>' + (fc.accessDuration || '2 ay erişim') + '</span>' +
+                '</div>' +
+                '<div class="featured-actions">' +
+                  '<a class="btn btn-dark" href="detay.html?tur=egitim&id=' + fi + '">Programı İncele →</a>' +
+                  '<a class="btn btn-soft" href="detay.html?tur=egitim&id=' + fi + '#ornek-video">▷ Örnek Ders</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>';
+        }
+        courseList.innerHTML = rest.map(function (item) {
+          var c = item.course;
+          var i = item.index;
+          return (
+            '<article class="course-card">' +
+              '<a class="course-media" href="detay.html?tur=egitim&id=' + i + '">' +
+                '<img src="' + c.image + '" alt="" loading="lazy">' +
+                '<div class="course-pills">' +
+                  '<span class="glass-pill">' + (c.route ? c.route.stage : 'Eğitim') + '</span>' +
+                  '<span class="glass-pill">' + c.duration + '</span>' +
+                '</div>' +
+              '</a>' +
+              '<div class="course-content">' +
+                '<h3><a href="detay.html?tur=egitim&id=' + i + '">' + c.title + '</a></h3>' +
+                '<p>' + c.summary + '</p>' +
+                '<div class="course-meta">' +
+                  '<span>' + c.date + '</span>' +
+                  '<a href="detay.html?tur=egitim&id=' + i + '">İncele →</a>' +
+                '</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      var allCourses = (typeof siteCourses !== 'undefined')
+        ? siteCourses.map(function (c, i) { return { course: c, index: i }; })
+        : [];
+      renderCourses(allCourses);
+
+      var finder = document.getElementById('quick-finder');
+      if (finder) {
+        finder.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var topic = (document.getElementById('f-topic').value || '').trim();
+          window.location.href = topic ? ('egitimler.html?q=' + encodeURIComponent(topic)) : 'egitimler.html';
+        });
+      }
+
+      /* Ön Yüz Hesap / Giriş Akışı (detay.html ile ortak localStorage) */
+      var modal = document.getElementById('auth-modal');
+      var form = document.getElementById('auth-form');
+      var authSubmit = document.getElementById('auth-submit');
+      var navAuth = document.getElementById('nav-auth');
+      var authMode = 'register';
+
+      function getUser() {
+        try { return JSON.parse(localStorage.getItem('medcast-user') || 'null'); } catch (e) { return null; }
+      }
+
+      function setAuthTab(mode) {
+        authMode = mode;
+        document.querySelectorAll('[data-auth-tab]').forEach(function (t) {
+          t.setAttribute('aria-selected', String(t.getAttribute('data-auth-tab') === mode));
+        });
+        document.querySelectorAll('[data-register-only]').forEach(function (el) {
+          el.style.display = mode === 'register' ? 'block' : 'none';
+          var input = el.querySelector('input');
+          if (input) input.required = (mode === 'register');
+        });
+        authSubmit.textContent = mode === 'register' ? 'Hesap Oluştur' : 'Giriş Yap';
+      }
+
+      function openAuth(mode) {
+        setAuthTab(mode || 'register');
+        if (typeof modal.showModal === 'function') modal.showModal();
+      }
+
+      function renderNavAuth() {
+        var user = getUser();
+        if (user) {
+          navAuth.innerHTML =
+            '<span class="nav-user-name">' + user.name + '</span>' +
+            '<button type="button" class="btn btn-glass nav-auth-btn" id="logout-btn">Çıkış</button>';
+          document.getElementById('logout-btn').addEventListener('click', function () {
+            localStorage.removeItem('medcast-user');
+            renderNavAuth();
+          });
+        } else {
+          navAuth.innerHTML =
+            '<button type="button" class="btn btn-glass nav-auth-btn" data-open-auth="login">Giriş Yap</button>' +
+            '<button type="button" class="btn btn-white nav-auth-btn" data-open-auth="register">Hesap Oluştur</button>';
+          navAuth.querySelectorAll('[data-open-auth]').forEach(function (b) {
+            b.addEventListener('click', function () { openAuth(b.getAttribute('data-open-auth')); });
+          });
+        }
+      }
+
+      document.querySelectorAll('[data-auth-tab]').forEach(function (t) {
+        t.addEventListener('click', function () { setAuthTab(t.getAttribute('data-auth-tab')); });
+      });
+      document.getElementById('auth-close').addEventListener('click', function () { modal.close(); });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var email = document.getElementById('auth-email').value.trim();
+        var nameInput = document.getElementById('auth-name').value.trim();
+        var name = authMode === 'register' ? nameInput : (email.split('@')[0] || 'Hekim');
+        localStorage.setItem('medcast-user', JSON.stringify({ name: name, email: email }));
+        modal.close();
+        renderNavAuth();
+      });
+
+      renderNavAuth();
+    })();
+  </script>
 </body>
 </html>
